@@ -16,13 +16,73 @@
     --text: #e8e8f0;
     --muted: #5a5a7a;
     --cell: 36px;
-    --found-1: #00ffb3;
-    --found-2: #ff3e6c;
-    --found-3: #7b5cff;
-    --found-4: #ffd700;
-    --found-5: #ff8c00;
-    --found-6: #00bfff;
   }
+
+  [data-theme="deep-space"]  { --bg:#0a0a0f;  --surface:#12121a; --border:#1e1e2e; --accent:#00ffb3; --accent2:#ff3e6c; --accent3:#7b5cff; --text:#e8e8f0; --muted:#5a5a7a; }
+  [data-theme="midnight"]    { --bg:#050d1a;  --surface:#0a1628; --border:#112240; --accent:#4da6ff; --accent2:#ff6b9d; --accent3:#7b5cff; --text:#cce0ff; --muted:#3a5a80; }
+  [data-theme="forest"]      { --bg:#060f0a;  --surface:#0d1f12; --border:#143320; --accent:#4cef7a; --accent2:#ff6b6b; --accent3:#2ecc71; --text:#d4f0d4; --muted:#3a6b4a; }
+  [data-theme="crimson"]     { --bg:#0f0608;  --surface:#1a0c0e; --border:#2e1216; --accent:#ff4d6d; --accent2:#ff8fa3; --accent3:#c9184a; --text:#ffe8e8; --muted:#7a3a42; }
+  [data-theme="void"]        { --bg:#000000;  --surface:#0d0d0d; --border:#1a1a1a; --accent:#ffffff; --accent2:#aaaaaa; --accent3:#888888; --text:#e0e0e0; --muted:#555555; }
+  [data-theme="nebula"]      { --bg:#0d0617;  --surface:#160a2a; --border:#221040; --accent:#bf7fff; --accent2:#ff79c6; --accent3:#9d4edd; --text:#e8d8ff; --muted:#5a3a7a; }
+  [data-theme="ocean"]       { --bg:#021018;  --surface:#041e30; --border:#063048; --accent:#00e5ff; --accent2:#0096c7; --accent3:#48cae4; --text:#d0f4f4; --muted:#2a607a; }
+  [data-theme="ember"]       { --bg:#0f0800;  --surface:#1f1100; --border:#331c00; --accent:#ff9500; --accent2:#ff6b35; --accent3:#ffb347; --text:#ffe8cc; --muted:#7a5020; }
+  [data-theme="slate"]       { --bg:#0f1117;  --surface:#181c24; --border:#252c38; --accent:#94a3b8; --accent2:#f472b6; --accent3:#64748b; --text:#e2e8f0; --muted:#475569; }
+  [data-theme="aurora"]      { --bg:#030d12;  --surface:#061a1f; --border:#0a2830; --accent:#00ffa3; --accent2:#a78bfa; --accent3:#34d399; --text:#d4fff0; --muted:#2a6a5a; }
+  [data-theme="paper"]       { --bg:#f5f5f0;  --surface:#ffffff; --border:#ddddd5; --accent:#4338ca; --accent2:#dc2626; --accent3:#7c3aed; --text:#1a1a2e; --muted:#888880; }
+  [data-theme="cream"]       { --bg:#faf6ef;  --surface:#ffffff; --border:#e5ddd0; --accent:#b45309; --accent2:#dc2626; --accent3:#92400e; --text:#2d2417; --muted:#a08060; }
+
+  .theme-row {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+    padding-bottom: 24px;
+  }
+
+  .theme-row span {
+    width: 100%;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .theme-swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.15s, border-color 0.15s;
+    position: relative;
+    outline: none;
+  }
+
+  .theme-swatch:hover { transform: scale(1.2); }
+  .theme-swatch.active { border-color: var(--text); transform: scale(1.15); }
+
+  .theme-swatch::after {
+    content: attr(data-label);
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.5rem;
+    white-space: nowrap;
+    color: var(--muted);
+    opacity: 0;
+    transition: opacity 0.15s;
+    pointer-events: none;
+    letter-spacing: 1px;
+    font-family: 'Space Mono', monospace;
+  }
+  .theme-swatch:hover::after { opacity: 1; }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -43,11 +103,25 @@
     position: fixed;
     inset: 0;
     background:
-      radial-gradient(ellipse 60% 40% at 20% 10%, rgba(123,92,255,0.08) 0%, transparent 70%),
-      radial-gradient(ellipse 50% 50% at 80% 80%, rgba(0,255,179,0.06) 0%, transparent 70%);
+      radial-gradient(ellipse 60% 40% at 20% 10%, rgba(var(--glow1, 123,92,255),0.09) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 80% 80%, rgba(var(--glow2, 0,255,179),0.07) 0%, transparent 70%);
     pointer-events: none;
     z-index: 0;
+    transition: background 0.4s;
   }
+
+  [data-theme="deep-space"]  { --glow1:123,92,255;  --glow2:0,255,179; }
+  [data-theme="midnight"]    { --glow1:77,166,255;  --glow2:123,92,255; }
+  [data-theme="forest"]      { --glow1:46,204,113;  --glow2:76,239,122; }
+  [data-theme="crimson"]     { --glow1:255,77,109;  --glow2:201,24,74; }
+  [data-theme="void"]        { --glow1:80,80,80;    --glow2:40,40,40; }
+  [data-theme="nebula"]      { --glow1:157,78,221; --glow2:255,121,198; }
+  [data-theme="ocean"]       { --glow1:0,229,255;  --glow2:0,150,199; }
+  [data-theme="ember"]       { --glow1:255,149,0;  --glow2:255,107,53; }
+  [data-theme="slate"]       { --glow1:100,116,139; --glow2:148,163,184; }
+  [data-theme="aurora"]      { --glow1:0,255,163;  --glow2:167,139,250; }
+  [data-theme="paper"]       { --glow1:67,56,202;  --glow2:124,58,237; }
+  [data-theme="cream"]       { --glow1:180,83,9;   --glow2:146,64,14; }
 
   header {
     text-align: center;
@@ -75,6 +149,21 @@
     letter-spacing: 3px;
     text-transform: uppercase;
   }
+
+  #themeBadge {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 14px;
+    border: 1px solid var(--accent3);
+    color: var(--accent3);
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    font-family: 'Space Mono', monospace;
+    background: rgba(123,92,255,0.08);
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn { from { opacity:0; transform: translateY(-4px); } to { opacity:1; transform: none; } }
 
   .controls {
     display: flex;
@@ -435,7 +524,12 @@
 <header>
   <h1>WORD SEARCH</h1>
   <p>Find all hidden words</p>
+  <div id="themeBadge"></div>
 </header>
+
+<div class="theme-row" id="themeRow">
+  <span>Theme</span>
+</div>
 
 <div class="difficulty-row">
   <span>Difficulty:</span>
@@ -495,24 +589,109 @@
 <script>
 // ─── CONFIG ───────────────────────────────────────────────────────────────────
 const DIFFICULTIES = {
-  easy:   { size: 10, time: 0,   dirs: 4, wordBank: ["CODE","LOOP","ARRAY","CLASS","BOOL","INT","VOID","CPP"] },
-  medium: { size: 13, time: 180, dirs: 6, wordBank: ["ENGINE","SEARCH","VECTOR","POINTER","STRING","STRUCT","QUEUE","STACK","GRAPH"] },
-  hard:   { size: 15, time: 120, dirs: 8, wordBank: ["ALGORITHM","RECURSION","ITERATOR","TEMPLATE","INHERIT","VIRTUAL","COMPILE","RUNTIME","LAMBDA"] },
+  easy:   { size: 10, time: 0,   dirs: 4 },
+  medium: { size: 13, time: 180, dirs: 6 },
+  hard:   { size: 15, time: 120, dirs: 8 },
 };
 
 const COLORS = ['#00ffb3','#ff3e6c','#7b5cff','#ffd700','#ff8c00','#00bfff','#ff69b4','#adff2f'];
 
-// All 8 directions
 const ALL_DIRS = [
   [0,1],[1,0],[1,1],[-1,1],
   [0,-1],[-1,0],[-1,-1],[1,-1]
 ];
 
+// ─── THEMED WORD POOLS ────────────────────────────────────────────────────────
+const THEMES = {
+  ANIMALS: [
+    "CAT","DOG","FOX","OWL","APE","ELK","EMU","YAK","GNU","COD",
+    "BEAR","DEER","FROG","HARE","LION","MOLE","MOTH","NEWT","PUMA","SEAL",
+    "SLUG","SWAN","TOAD","VOLE","WASP","WOLF","WORM","CROW","DOVE","CARP",
+    "EAGLE","SHARK","TIGER","WHALE","BISON","CAMEL","COBRA","CRANE","FINCH","GECKO",
+    "GOOSE","HYENA","KOALA","LEMUR","LLAMA","MOOSE","OTTER","PANDA","QUAIL","RAVEN",
+    "RHINO","SKUNK","SNAIL","SQUID","STORK","TAPIR","TROUT","VIPER","ZEBRA","CHIMP",
+    "FALCON","GIBBON","IGUANA","JAGUAR","MAGPIE","OSPREY","PARROT","PYTHON","TOUCAN","WALRUS",
+    "BUFFALO","CARIBOU","DOLPHIN","GORILLA","HAMSTER","LEOPARD","LOBSTER","PANTHER","PENGUIN","SPARROW"
+  ],
+  NATURE: [
+    "ICE","SEA","SUN","SKY","DEW","FOG","MUD","ASH","OAK","FIR",
+    "CAVE","CLAY","COAL","DUNE","FIRE","GULF","HILL","ISLE","KELP","LAKE",
+    "LAVA","LEAF","MESA","MIST","MOON","MOSS","PEAT","PINE","POND","RAIN",
+    "REEF","ROCK","SAND","SEED","SNOW","SOIL","STAR","STEM","TIDE","VALE",
+    "WAVE","WIND","WOOD","BARK","BUSH","COVE","DALE","DELTA","FJORD","FLINT",
+    "GORGE","GROVE","HEDGE","INLET","KNOLL","MARSH","OCEAN","OZONE","PLAIN","RIDGE",
+    "RIVER","SLOPE","STONE","STORM","SWAMP","THORN","TRAIL","CANOPY","CANYON","DESERT",
+    "FOREST","MEADOW","PEBBLE","RAPIDS","SUMMIT","TROPICS","VOLCANO","GLACIER","SAVANNA","TUNDRA"
+  ],
+  SCIENCE: [
+    "ATOM","GENE","IONS","MASS","CELL","ACID","BASE","BOND","FLUX","HEAT",
+    "LENS","MOLE","NOVA","ORBIT","PRISM","PULSE","QUARK","LASER","RADAR","SOLAR",
+    "SPEED","ALLOY","COMET","CLONE","CRUST","DECAY","DENSE","ETHER","FLUID","FORCE",
+    "GAMMA","HELIX","INERT","JOULE","MAGNET","NEBULA","NEURON","OXYGEN","PHOTON","PLASMA",
+    "PROTON","REFLEX","SATURN","SIGNAL","THEORY","VACUUM","VECTOR","CARBON","COSMOS","CRATER",
+    "CURRENT","DOPPLER","ECLIPSE","ELEMENT","EROSION","FISSION","FOSSIL","FUSION","GRAVITY","HORMONE",
+    "ISOTOPE","JUPITER","KELVIN","MERCURY","MINERAL","NEUTRON","NUCLEUS","ORBITAL","PROTEIN","QUANTUM",
+    "RADIATE","SPECTRUM","THERMAL","CATALYST","ELECTRON","MOLECULE","VELOCITY","WAVELENGTH","CHROMOSOME","SYMBIOSIS"
+  ],
+  FOOD: [
+    "PIE","JAM","RYE","OAT","FIG","YAM","PEA","NUT","BUN","EGG",
+    "BAKE","BEEF","BEET","CAKE","CHOP","CORN","CRAB","DILL","DISH","DUCK",
+    "FETA","FISH","HERB","KALE","LAMB","LEEK","LIME","MILK","MINT","MISO",
+    "OATS","OKRA","ONION","PEAR","PLUM","PORK","RICE","SAGE","SALT","SOUP",
+    "SOYA","STEW","TACO","TOFU","CARROT","CASHEW","CHEESE","CHERRY","GARLIC","GINGER",
+    "LENTIL","MANGO","NOODLE","NUTMEG","ORANGE","PAPAYA","PEANUT","PEPPER","PICKLE","RADISH",
+    "SALMON","SESAME","SORBET","SQUASH","TOMATO","WALNUT","YOGURT","ALMOND","BANANA","BARLEY",
+    "BUTTER","FENNEL","GRAPEFRUIT","HAZELNUT","PARSLEY","SAFFRON","TURMERIC","AVOCADO","BROCCOLI","CINNAMON"
+  ],
+  SPORTS: [
+    "SWIM","RACE","KICK","PASS","GOAL","JUMP","TOSS","PUTT","DUNK","BOWL",
+    "GOLF","POLO","SURF","TREK","YOGA","BOUT","DIVE","DUEL","FOUL","HEAT",
+    "RELAY","SCORE","SERVE","SHOOT","SKATE","VAULT","BLOCK","CLIMB","CYCLE","FENCE",
+    "GUARD","MATCH","PIVOT","RALLY","SPRINT","TACKLE","THROW","ARCHERY","BATTING","CYCLING",
+    "DEFENSE","DISCUS","DRIBBLE","FENCING","FISHING","HURDLE","JAVELIN","KARATE","OFFENSE","PENALTY",
+    "REFEREE","SLALOM","SOCCER","SQUASH","TENNIS","BOBSLED","CRICKET","CURLING","HAMMER","MARATHON",
+    "TRIATHLON","DECATHLON","GYMNASTICS","LACROSSE","PADDLING","SNOWBOARD","WRESTLING","BADMINTON","EQUESTRIAN","MOTOCROSS"
+  ],
+  PLACES: [
+    "CUBA","IRAN","IRAQ","LAOS","MALI","OMAN","PERU","TOGO","CHAD","FIJI",
+    "LIMA","OSLO","ROME","BAKU","DOHA","KIEV","RIGA","SUVA","LOME","MALE",
+    "BERLIN","BOGOTA","BOSTON","CAIRO","DALLAS","DENVER","DUBLIN","HANOI","HAVANA","LONDON",
+    "LISBON","MADRID","MANILA","MOSCOW","MUMBAI","NAPLES","PARIS","PRAGUE","RIYADH","SEOUL",
+    "SOFIA","TAIPEI","TEHRAN","TOKYO","TORONTO","VIENNA","WARSAW","ATHENS","ANKARA","BEIRUT",
+    "BRUGES","BUDAPEST","CANADA","FRANCE","GREECE","GUINEA","ISRAEL","JORDAN","KUWAIT","LATVIA",
+    "MEXICO","MONACO","NORWAY","POLAND","RUSSIA","SERBIA","SWEDEN","TAIWAN","TURKEY","UGANDA",
+    "NAIROBI","BANGKOK","CARACAS","COLOMBO","HOUSTON","JAKARTA","KARACHI","SANTIAGO","STOCKHOLM","VANCOUVER"
+  ],
+  TECH: [
+    "CODE","DATA","DISK","FILE","FONT","GRID","ICON","LINK","NODE","PORT",
+    "ROOT","SORT","TEXT","USER","VIEW","WIFI","BYTE","CHIP","CORE","HASH",
+    "HEAP","HOST","LOOP","MASK","PING","PIPE","POLL","SEED","SYNC","TREE",
+    "TOKEN","TUPLE","INDEX","INPUT","MUTEX","PATCH","QUERY","QUEUE","REGEX","SCOPE",
+    "SHELL","STACK","STATE","TABLE","TRACE","ARRAY","BLOCK","CACHE","CLASS","CLONE",
+    "DAEMON","DOCKER","DRIVER","ENCODE","KERNEL","LAMBDA","LINTER","MALLOC","MATRIX","MODULE",
+    "PARSER","PLUGIN","RENDER","ROUTER","SCHEMA","SERVER","SIGNAL","SOCKET","STREAM","STRUCT",
+    "BINARY","BUFFER","BUNDLE","CIPHER","COMMIT","CURSOR","DEPLOY","ENUM","RUNTIME","FRAMEWORK"
+  ],
+  HISTORY: [
+    "KING","POPE","DUKE","EARL","TSAR","MONK","BARD","MUSE","MYTH","RUNE",
+    "SAGA","TOMB","WRIT","CLAN","FORT","LORE","RITE","SERF","WARD","ABBEY",
+    "ALTAR","ANVIL","BARON","CASTE","DEPOT","DRAFT","EDICT","EXILE","FEAST","FORGE",
+    "GUILD","LANCE","MANOR","MARCH","MOAT","NOBLE","PLUME","PSALM","QUEST","REIGN",
+    "RELIC","RIVAL","ROGUE","SAINT","SIEGE","SMITH","SPEAR","STAFF","SWORD","TITHE",
+    "TOTEM","TOWER","TRUCE","VALOR","VAULT","CENSUS","CHAPEL","CITADEL","COLONY","CONSUL",
+    "DECREE","DUNGEON","EMPIRE","FEUDAL","HERALD","HERESY","KNIGHT","LEGION","PAUPER","PILGRIM",
+    "PROPHET","REGIME","STATUTE","CRUSADE","DYNASTY","PHARAOH","SENATOR","TRIBUNAL","CONQUEST","CATHEDRAL"
+  ]
+};
+
+const THEME_NAMES = Object.keys(THEMES);
+const THEME_ICONS = { ANIMALS:'🦅', NATURE:'🌿', SCIENCE:'⚛️', FOOD:'🍜', SPORTS:'⚽', PLACES:'🌍', TECH:'💻', HISTORY:'⚔️' };
+
 // ─── STATE ────────────────────────────────────────────────────────────────────
 let size, grid, wordsToFind, foundWords, selecting, selStart, selCurrent;
 let score = 0, timerInterval = null, timeLeft = 0, timeTotal = 0;
-let diff = 'easy', hintUsed = false;
-let foundCells = {}; // key: "r,c" → color index
+let diff = 'easy', hintUsed = false, currentTheme = '';
+let foundCells = {};
 
 // ─── HELPERS ─────────────────────────────────────────────────────────────────
 const $ = id => document.getElementById(id);
@@ -526,32 +705,50 @@ function toast(msg, duration=1800) {
   setTimeout(() => el.classList.remove('show'), duration);
 }
 
+function samplePool(pool, n, maxLen) {
+  const filtered = pool.filter(w => w.length <= maxLen);
+  const shuffled = [...filtered];
+  shuffle(shuffled);
+  return shuffled.slice(0, n);
+}
+
 // ─── GRID GENERATION ─────────────────────────────────────────────────────────
 function generateGrid() {
   const cfg = DIFFICULTIES[diff];
   size = cfg.size;
-  const numDirs = cfg.dirs;
-  const dirs = ALL_DIRS.slice(0, numDirs);
+  const dirs = ALL_DIRS.slice(0, cfg.dirs);
 
   grid = Array.from({length: size}, () => Array(size).fill(''));
   foundCells = {};
 
-  // Get words
+  // Custom words override theme
   let customRaw = $('customWords').value.trim();
-  let pool = [];
+  let words = [];
   if (customRaw) {
-    pool = customRaw.split(',').map(w => w.trim().toUpperCase()).filter(w => /^[A-Z]{2,12}$/.test(w));
+    const parsed = customRaw.split(',').map(w => w.trim().toUpperCase()).filter(w => /^[A-Z]{3,12}$/.test(w));
+    if (parsed.length >= 3) {
+      words = parsed.slice(0, diff === 'hard' ? 12 : diff === 'medium' ? 10 : 8);
+      currentTheme = 'CUSTOM';
+    }
   }
-  if (pool.length < 3) pool = [...cfg.wordBank];
-  shuffle(pool);
-  const words = pool.slice(0, Math.min(7, pool.length));
+
+  if (!words.length) {
+    // Pick a random theme each game
+    currentTheme = THEME_NAMES[rnd(THEME_NAMES.length)];
+    const count = diff === 'hard' ? 12 : diff === 'medium' ? 10 : 8;
+    words = samplePool(THEMES[currentTheme], count, size - 2);
+  }
+
+  // Update theme badge
+  const badge = $('themeBadge');
+  if (badge) {
+    const icon = THEME_ICONS[currentTheme] || '🔤';
+    badge.textContent = currentTheme === 'CUSTOM' ? '✏️ CUSTOM' : `${icon} ${currentTheme}`;
+  }
 
   wordsToFind = [];
-  for (const word of words) {
-    placeWord(word, dirs);
-  }
+  for (const word of words) placeWord(word, dirs);
 
-  // Fill empty
   for (let r = 0; r < size; r++)
     for (let c = 0; c < size; c++)
       if (!grid[r][c]) grid[r][c] = String.fromCharCode(65 + rnd(26));
@@ -815,6 +1012,56 @@ function giveHint() {
   toast(`Hint: look for "${word[0]}..."  (-20 pts)`);
 }
 
+// ─── THEMES ──────────────────────────────────────────────────────────────────
+const THEME_SWATCHES = [
+  { id:'deep-space', label:'Deep Space',  dot:'#00ffb3', ring:'#0a0a0f' },
+  { id:'midnight',   label:'Midnight',    dot:'#4da6ff', ring:'#050d1a' },
+  { id:'forest',     label:'Forest',      dot:'#4cef7a', ring:'#060f0a' },
+  { id:'crimson',    label:'Crimson',     dot:'#ff4d6d', ring:'#0f0608' },
+  { id:'void',       label:'Void',        dot:'#ffffff', ring:'#000000' },
+  { id:'nebula',     label:'Nebula',      dot:'#bf7fff', ring:'#0d0617' },
+  { id:'ocean',      label:'Ocean',       dot:'#00e5ff', ring:'#021018' },
+  { id:'ember',      label:'Ember',       dot:'#ff9500', ring:'#0f0800' },
+  { id:'slate',      label:'Slate',       dot:'#94a3b8', ring:'#0f1117' },
+  { id:'aurora',     label:'Aurora',      dot:'#00ffa3', ring:'#030d12' },
+  { id:'paper',      label:'Paper',       dot:'#4338ca', ring:'#f5f5f0' },
+  { id:'cream',      label:'Cream',       dot:'#b45309', ring:'#faf6ef' },
+];
+
+let currentThemeId = 'deep-space';
+
+function buildThemeSwitcher() {
+  const row = $('themeRow');
+  THEME_SWATCHES.forEach(t => {
+    const btn = document.createElement('button');
+    btn.className = 'theme-swatch' + (t.id === currentThemeId ? ' active' : '');
+    btn.dataset.label = t.label;
+    btn.title = t.label;
+    btn.style.cssText = `background:radial-gradient(circle at 35% 35%, ${t.dot}, ${t.ring});`;
+    btn.addEventListener('click', () => applyTheme(t.id));
+    row.appendChild(btn);
+  });
+}
+
+function applyTheme(id) {
+  currentThemeId = id;
+  document.body.setAttribute('data-theme', id);
+  document.querySelectorAll('.theme-swatch').forEach((el, i) => {
+    el.classList.toggle('active', THEME_SWATCHES[i].id === id);
+  });
+  // Save preference
+  try { localStorage.setItem('ws-theme', id); } catch(e) {}
+}
+
+// Load saved theme
+(function() {
+  try {
+    const saved = localStorage.getItem('ws-theme');
+    if (saved) currentThemeId = saved;
+  } catch(e) {}
+  document.body.setAttribute('data-theme', currentThemeId);
+})();
+
 // ─── INIT / EVENTS ────────────────────────────────────────────────────────────
 function newGame() {
   score = 0;
@@ -848,6 +1095,7 @@ $('hintBtn').addEventListener('click', giveHint);
 $('modalNewGame').addEventListener('click', newGame);
 
 // Kick off
+buildThemeSwitcher();
 newGame();
 </script>
 </body>
